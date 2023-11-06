@@ -24,4 +24,39 @@
 -> 이렇게 유지보수에 취약한 코드가 되고 또 다시 입력된 값이 다른 메서드의 에러사항에 걸리면 필터링을 할 수 없다는 **치명적인 단점**이 발생한다.
 
 #### 취약하지만 돌아가는 쓰레기냐, 돌아가지 않는 단단한 코드냐
-당연히 이 질문에 전자가 좋다고 답하는 이들이 많을 것이지만 기왕이면 **잘 돌아가는 단단한 코드**를 만들고 싶어지지 않는가! 싶어지는 것이다. 좀 더 고민하는 시간을 가진 후 돌아가는 단단한 코드를 만들어볼 수 있기를
+당연히 이 질문에 전자가 좋다고 답하는 이들이 많을 것이지만 기왕이면 **잘 돌아가는 단단한 코드**를 만들고 싶어지지 않는가! 싶어지는 것이다. 좀 더 고민하는 시간을 가진 후 돌아가는 단단한 코드를 만들어볼 수 있기를...
+
+
+### 🚀 해결!!
+
+* 문제점
+지금까지 `PurchaseAmount` 생성자에서 받아오는 입력값의 유효성 검사를 다 해주려고 해서 화근이었다.  
+만약 에러 조건에 해당하면 try-catch로 에러를 잡고 다시 readLine해서 숫자형으로 파싱까지 하는 `parseInputAmount`매서드를 만들고  
+catch부분 마지막에 재귀처럼 이 매서드를 실행해주도록 했었다  
+
+-> 여기서오는 문제점  문자형 입력값 -> 1000으로 딱 떨어지지 않는 수 -> 0   이 순서로 실행했을때는 재입력을 잘 수행하지만  
+문자형 -> 0 -> 1000으로 딱 떨어지지 않는 수 순서로 하면 1000으로 떨어지지 않는 수를 그냥 유효성 검사하지 않고 받아버린다.
+
+이는 validate 매서드에서 유효성을 검사하는 순서가 1000으로 나누어 떨어지는지 -> 0이 아닌지  순서라고 그런 것인데 이 부분을 어떻게 잡아야할지 고민하다가 결국 `생성자`에서 모든 것을 검증하고 재입력받는 로직을 포기했다
+문제가 생겼던 코드는 다음과 같다
+
+```
+public PurchaseAmount() {
+    int inputPrice = parseInputAmount();
+    PurchaseAmountValidate(inputPrice);
+    PurchaseCount = calculatePurchaseLottoCount(inputPrice);
+    }
+```  
+
+다음 코드를 `calculateLottoCount`매서드로 분리하였더니 잘 돌아가기 시작했다.
+아마 매서드 이름은 리팩토링 과정에서 재정의하겠지만(매서드에서 입력값을 받고 유효성을 검증하고 최종 로또 구매 개수 계산을 함께한다 이래서 생성자에 넣고 싶었나보다)
+```
+public PurchaseAmount() {
+    }
+
+public void calculateLottoCount(){
+    int inputPrice = parseInputAmount();
+    PurchaseAmountValidate(inputPrice);
+    PurchaseCount = calculatePurchaseLottoCount(inputPrice);
+    }
+```
