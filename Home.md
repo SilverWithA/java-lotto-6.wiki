@@ -11,6 +11,6 @@
 * 도메인 로직과 비즈니스 로직의 차이점
 ---
 * 에러가 있을때 다시 입력값을 받는 방법 - `try-catch와 재귀`
-* MVC, View와 Model의 관계성: 그래서 Console.readLine은 어디서 선언해야 좋을까?
+[에러 발생시 재입력을 받아와야 한다고? - MVC의 뷰와 모델](https://github.com/SilverWithA/java-lotto-6/wiki/MVC,-View%EC%99%80-Model%EC%9D%98-%EA%B4%80%EA%B3%84%EC%84%B1:-%EA%B7%B8%EB%9E%98%EC%84%9C-Console.readLine%EC%9D%80-%EC%96%B4%EB%94%94%EC%84%9C-%EC%84%A0%EC%96%B8%ED%95%B4%EC%95%BC-%EC%A2%8B%EC%9D%84%EA%B9%8C%3F)
 * `NumberFormatException`와 `IllegalArgumentException` [ 둘의 관계는?](https://velog.io/@mohai2618/NumberFormatException%EC%9D%80-IllegalArgumentException%EA%B3%BC-%EB%AC%B4%EC%8A%A8-%EA%B4%80%EA%B3%84%EC%9D%BC%EA%B9%8C)
 
